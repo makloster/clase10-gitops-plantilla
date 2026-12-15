@@ -16,7 +16,8 @@ jobs:
       - name: Cambiar el tag en el Deployment
         env:
           TAG: ${{ inputs.tag }}
-        run: sed -i "s|image: nginx:.*|image: nginx:${TAG}|" k8s/deployment.yaml
+        run: |
+          sed -i "s|image: nginx:.*|image: nginx:${TAG}|" k8s/deployment.yaml
       - name: Commit y push
         env:
           TAG: ${{ inputs.tag }}
