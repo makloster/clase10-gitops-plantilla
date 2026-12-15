@@ -1,0 +1,27 @@
+name: Actualizar tag
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag de nginx
+        required: true
+        default: "1.30.8"
+permissions:
+  contents: write
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Cambiar el tag en el Deployment
+        env:
+          TAG: ${{ inputs.tag }}
+        run: sed -i "s|image: nginx:.*|image: nginx:${TAG}|" k8s/deployment.yaml
+      - name: Commit y push
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Imagen nginx:${TAG}"
+          git push
